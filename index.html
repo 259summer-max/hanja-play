@@ -67,7 +67,7 @@ select#setSel{
 .card{background:var(--card);border-radius:28px;padding:18px;box-shadow:0 10px 30px rgba(170,130,100,.12);border:2px solid #fff}
 
 /* mode tabs */
-.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F7EEE3;padding:6px;border-radius:20px;margin-bottom:12px}
+.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#F7EEE3;padding:6px;border-radius:20px;margin-bottom:12px}
 .mode-tabs button{min-height:52px;border-radius:15px;background:transparent;font-family:"Jua",sans-serif;font-size:19px;color:var(--soft)}
 .mode-tabs button.on{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(150,110,80,.15)}
 
@@ -81,6 +81,7 @@ select#setSel{
 
 /* stage */
 .stage{position:relative;width:min(100%,520px);aspect-ratio:1/1;margin:0 auto;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 3px #F6D9CB}
+@media (max-width:480px){.mode-tabs button{font-size:16px}}
 @media (min-width:960px){.stage{width:min(100%,calc(100vh - 290px),620px);min-width:300px}}
 .stage svg.grid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #writer{position:absolute;inset:0;touch-action:none}
@@ -120,6 +121,45 @@ select#setSel{
 .quiz-only{display:none}
 body.quiz .quiz-only{display:inline-flex}
 body.quiz .watch-only{display:none}
+
+/* 퀴즈 */
+#test{display:none}
+body.test #test{display:block}
+body.test .info,body.test .stage,body.test .rep-dots,body.test .transport,body.test .study-only{display:none}
+.t-top{display:flex;align-items:center;gap:12px;margin:14px 4px}
+.t-bar{flex:1;height:14px;border-radius:99px;background:#F1E4D3;overflow:hidden}
+.t-bar i{display:block;height:100%;background:var(--mint-d);border-radius:99px;transition:width .3s}
+.t-ask{text-align:center;font-size:17px;color:var(--soft);margin:6px 0}
+.t-q{display:grid;place-items:center;min-height:200px;margin-bottom:14px;background:#fff;border-radius:24px;box-shadow:inset 0 0 0 3px #F6D9CB;font-family:"Jua",sans-serif;font-size:clamp(40px,11vw,64px)}
+.glyph{display:block;fill:var(--ink);width:100%;height:100%}
+.t-q .g{width:180px;height:180px}
+.g.txt{display:grid;place-items:center;font-family:var(--hanja);font-size:64px;line-height:1}
+.t-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t-opts button{min-height:76px;border-radius:20px;background:#fff;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:"Jua",sans-serif;font-size:clamp(21px,5.6vw,28px);display:grid;place-items:center;padding:8px}
+.t-opts .g{width:88px;height:88px}
+.t-opts button.right{background:#DDF6EC;border-color:var(--mint-d);box-shadow:0 4px 0 var(--mint-d)}
+.t-opts button.wrong{background:#FDE6E6;border-color:#F0A3A3;box-shadow:0 4px 0 #F0A3A3;animation:shake .45s}
+.t-opts button:disabled{cursor:default;color:var(--ink)}
+.t-opts button.dim{opacity:.4}
+.t-msg{min-height:54px;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-family:"Jua",sans-serif;font-size:21px;text-align:center}
+.t-end{text-align:center;padding:16px 4px}
+.t-end .stars{font-size:52px}
+.t-end .big{font-family:"Jua",sans-serif;font-size:32px;color:#C9552F;margin:8px 0}
+.t-end .phrase{margin:14px 0}
+.t-end .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+@media (max-width:600px){
+  body.test #editBtn{display:none}
+  body.test .card{padding:12px}
+  .t-top{margin:10px 4px 6px}
+  .t-ask{margin:2px 0 6px}
+  .t-q{min-height:138px;margin-bottom:10px}
+  .t-q .g{width:126px;height:126px}
+  .t-opts{gap:10px}
+  .t-opts button{min-height:68px;padding:4px}
+  .t-opts .g{width:68px;height:68px}
+  .t-msg{margin-top:10px}
+}
 
 /* side panel */
 .side{display:grid;gap:16px}
@@ -185,6 +225,7 @@ dialog::backdrop{background:rgba(74,63,92,.35)}
     <div class="mode-tabs" role="tablist">
       <button data-mode="watch">👀 획순 보기</button>
       <button data-mode="quiz">✍️ 따라 쓰기</button>
+      <button data-mode="test">🎯 퀴즈</button>
     </div>
 
     <div class="info">
@@ -220,15 +261,24 @@ dialog::backdrop{background:rgba(74,63,92,.35)}
       <button class="btn mint quiz-only" id="hintBtn">💡 획순 보기</button>
       <button class="round" id="nextBtn" aria-label="다음 글자">▶</button>
     </div>
+
+    <div class="test" id="test">
+      <div class="seg" id="testSeg">
+        <button data-v="mix">섞어서</button>
+        <button data-v="read">뜻·소리</button>
+        <button data-v="find">한자 찾기</button>
+      </div>
+      <div id="testBody"></div>
+    </div>
   </section>
 
   <aside class="side">
     <div class="card">
-      <div class="ctl">
+      <div class="ctl study-only">
         <div class="lbl">한 글자 반복 횟수</div>
         <div class="seg" id="repSeg"></div>
       </div>
-      <div class="ctl">
+      <div class="ctl study-only">
         <div class="lbl">그리는 속도</div>
         <div class="seg" id="speedSeg">
           <button data-v="slow">🐢 느리게</button>
@@ -241,7 +291,7 @@ dialog::backdrop{background:rgba(74,63,92,.35)}
       </div>
     </div>
 
-    <div class="card">
+    <div class="card study-only">
       <h3><span id="setTitle">이번 세트</span></h3>
       <div class="strip" id="strip"></div>
     </div>
@@ -317,7 +367,7 @@ const SPEEDS = {
 
 /* ===================== 저장 ===================== */
 const LS_SET = 'cjm.settings.v1', LS_MY = 'cjm.mysets.v1';
-const settings = Object.assign({ setId: 'g0-0', idx: 0, repeat: 3, speed: 'normal', muted: false, mode: 'watch' },
+const settings = Object.assign({ setId: 'g0-0', idx: 0, repeat: 3, speed: 'normal', muted: false, mode: 'watch', testType: 'mix' },
   safeJSON(localStorage.getItem(LS_SET)));
 let mySets = safeJSON(localStorage.getItem(LS_MY)) || [{
   id: 'm1', name: '연습 세트 (예시)',
@@ -369,7 +419,7 @@ function buildWriter() {
   hideBadge();
   const item = cur();
   state.failed = false; state.strokes = 0; state.cn = false; state.writer = null;
-  if (!item) { state.ready = Promise.resolve(false); return; }
+  if (!item || settings.mode === 'test') { $('#loading').style.display = 'none'; state.ready = Promise.resolve(false); return; }
   const size = Math.floor($('#stage').clientWidth);
   const loadingT = setTimeout(() => { if (gen === state.gen) $('#loading').style.display = 'grid'; }, 300);
   let resolve; state.ready = new Promise(r => (resolve = r));
@@ -455,6 +505,8 @@ function renderControls() {
   m.classList.toggle('off', settings.muted);
   document.querySelectorAll('.mode-tabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === settings.mode));
   document.body.classList.toggle('quiz', settings.mode === 'quiz');
+  document.body.classList.toggle('test', settings.mode === 'test');
+  document.querySelectorAll('#testSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.testType));
   updatePlayBtn();
 }
 function updatePlayBtn() {
@@ -596,13 +648,101 @@ function hintAnimate() {
   state.writer.animateCharacter({ onComplete: () => setTimeout(() => { if (gen === state.gen && settings.mode === 'quiz') { buildWriter(); startQuiz(); } }, 700) });
 }
 
+/* ===================== 뜻·소리 퀴즈 ===================== */
+const TEST_MAX = 10;
+let testGen = 0, test = null;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const he = it => `${it.h} ${it.e}`;
+const glyph = c => STROKES[nfc(c)]
+  ? `<span class="g"><svg class="glyph" viewBox="0 0 1024 1024" role="img" aria-label="${esc(c)}"><g transform="translate(0,900) scale(1,-1)">${STROKES[nfc(c)].strokes.map(d => `<path d="${d}"/>`).join('')}</g></svg></span>`
+  : `<span class="g txt">${esc(c)}</span>`;
+// 보기: 같은 묶음 → 같은 급수 → 전체 순서로 고르고, 답이 둘이 될 수 있는 글자는 뺀다
+function testOptions(it) {
+  const names = x => [he(x), ...(x.alt || [])], mine = names(it), out = [it];
+  const graded = SETS.filter(s => s.id.endsWith('-all'));
+  const pools = [state.items, ...graded.filter(s => s.lv === (it.lv || '8급')).map(s => s.items), ...graded.map(s => s.items)];
+  for (const pool of pools) for (const x of shuffle(pool)) {
+    if (out.length === 4) return shuffle(out);
+    if (!x.h || !x.e || out.some(o => o.c === x.c || he(o) === he(x)) || names(x).some(n => mine.includes(n))) continue;
+    out.push(x);
+  }
+  return shuffle(out);
+}
+function startTest(only) {
+  testGen++;
+  const seen = new Set();
+  const src = (only || state.items).filter(x => x.h && x.e && !seen.has(x.c) && seen.add(x.c));
+  if (!src.length) { test = null; $('#testBody').innerHTML = '<div class="empty">훈과 음이 적힌 글자가 있어야 퀴즈를 할 수 있어요.</div>'; return; }
+  const items = shuffle(src).slice(0, TEST_MAX);
+  const queue = items.map((it, i) => ({ it, type: settings.testType === 'mix' ? (i % 2 ? 'find' : 'read') : settings.testType }));
+  test = { queue: settings.testType === 'mix' ? shuffle(queue) : queue, total: items.length, done: 0, wrong: [] };
+  askTest();
+}
+function askTest() {
+  const gen = ++testGen, q = test.queue[0];
+  if (!q) return endTest();
+  const opts = testOptions(q.it), read = q.type === 'read';
+  $('#testBody').innerHTML = `
+    <div class="t-top"><div class="t-bar"><i style="width:${test.done / test.total * 100}%"></i></div><b>${test.done} / ${test.total}</b></div>
+    <div class="t-ask">${q.again ? '다시 한 번! ' : ''}${read ? '이 한자의 뜻과 소리는?' : '이 뜻과 소리의 한자는?'}</div>
+    <div class="t-q">${read ? glyph(q.it.c) : esc(he(q.it))}</div>
+    <div class="t-opts">${opts.map((o, i) => `<button data-i="${i}">${read ? esc(he(o)) : glyph(o.c)}</button>`).join('')}</div>
+    <div class="t-msg" aria-live="polite"></div>`;
+  if (!read) say(q.it);
+  const btns = [...document.querySelectorAll('.t-opts button')];
+  btns.forEach((b, i) => b.onclick = () => {
+    if (gen !== testGen) return;
+    const ok = opts[i] === q.it;
+    btns.forEach((x, k) => { x.disabled = true; x.classList.add(opts[k] === q.it ? 'right' : k === i ? 'wrong' : 'dim'); });
+    test.queue.shift();
+    const msg = document.querySelector('.t-msg');
+    const next = () => { if (gen === testGen) askTest(); };
+    if (ok) {
+      test.done++;
+      document.querySelector('.t-bar i').style.width = test.done / test.total * 100 + '%';
+      msg.textContent = '⭕ 맞았어요!';
+      Promise.all([say(q.it), sleep(1100)]).then(next);
+    } else {
+      if (!test.wrong.includes(q.it)) test.wrong.push(q.it);
+      test.queue.splice(Math.min(2, test.queue.length), 0, { ...q, again: true });   // 두 문제 뒤에 다시
+      msg.innerHTML = `<span>정답은 ‘${esc(he(q.it))}’</span><button class="btn coral">다음 ▶</button>`;
+      msg.querySelector('button').onclick = next;
+      msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      say(q.it);
+    }
+  });
+}
+function endTest() {
+  const { total, wrong } = test, good = total - wrong.length;
+  const p = !wrong.length ? PRAISE[0] : good / total >= 0.7 ? PRAISE[1] : PRAISE[2];
+  const msg = !wrong.length ? '다 맞았어요!' : p === PRAISE[1] ? '참 잘했어요!' : '끝까지 해냈어요!';
+  $('#testBody').innerHTML = `<div class="t-end"><div class="stars">${p.stars}</div><div class="big">${msg}</div>
+    <div>${total}글자 중 <b>${good}글자</b>를 한 번에 맞혔어요</div>
+    ${wrong.length ? `<p>더 익힐 글자예요. 누르면 획순을 볼 수 있어요.</p><div class="phrase free">${wrong.map((it, i) => `<button class="cbtn" data-w="${i}"><span class="cc">${esc(it.c)}</span><span class="ce">${esc(he(it))}</span></button>`).join('')}</div>` : ''}
+    <div class="bar">${wrong.length ? '<button class="btn mint" id="tWrong">틀린 글자만 다시</button>' : ''}<button class="btn coral" id="tAgain">🔄 새로 풀기</button></div></div>`;
+  $('#tAgain').onclick = () => startTest();
+  if (wrong.length) $('#tWrong').onclick = () => startTest(wrong);
+  $('#testBody').querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
+    const i = state.items.findIndex(x => x.c === wrong[+b.dataset.w].c);
+    setMode('watch'); if (i >= 0) goTo(i);
+  });
+  speak(msg);
+}
+$('#testSeg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  settings.testType = b.dataset.v; saveSettings(); renderControls(); startTest();
+};
+// 아이폰은 첫 터치 때 음성을 한 번 깨워야 이후에 소리가 난다
+document.addEventListener('click', () => { if ('speechSynthesis' in window && !settings.muted) { try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} } }, { once: true, capture: true });
+
 /* ===================== 모드 / 세트 ===================== */
 function setMode(m) {
   if (settings.mode === m) return;
   pause();
   settings.mode = m; saveSettings(); state.rep = 0;
   renderControls(); buildWriter(); updateInfo();
-  if (m === 'quiz') startQuiz();
+  testGen++;
+  if (m === 'quiz') startQuiz(); else if (m === 'test') startTest();
 }
 function applySet(keepIdx) {
   let set = getSet(settings.setId);
@@ -616,7 +756,7 @@ function applySet(keepIdx) {
   settings.idx = Math.min(settings.idx, state.items.length - 1);
   state.rep = 0; saveSettings();
   renderSetSel(); renderStrip(); buildWriter(); updateInfo();
-  if (settings.mode === 'quiz') startQuiz();
+  if (settings.mode === 'quiz') startQuiz(); else if (settings.mode === 'test') startTest();
 }
 
 /* ===================== 이벤트 ===================== */
@@ -648,12 +788,17 @@ $('#speedSeg').onclick = e => {
 $('#muteBtn').onclick = () => {
   settings.muted = !settings.muted; saveSettings(); renderControls();
   if (settings.muted && 'speechSynthesis' in window) speechSynthesis.cancel();
-  else say(cur());
+  else if (settings.mode === 'test') speak('소리가 켜졌어요'); else say(cur());
 };
 $('#strip').onclick = e => { const b = e.target.closest('.cbtn'); if (b) goTo(+b.dataset.i); };
 $('#setSel').onchange = e => { settings.setId = e.target.value; applySet(false); };
 document.addEventListener('keydown', e => {
   if ($('#editor').open || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (settings.mode === 'test') {
+    const b = /^[1-4]$/.test(e.key) && document.querySelectorAll('.t-opts button')[e.key - 1];
+    if (b) b.click();
+    return;
+  }
   if (e.key === ' ') { e.preventDefault(); if (settings.mode === 'watch') $('#playBtn').click(); }
   else if (e.key === 'ArrowRight') goTo(settings.idx + 1);
   else if (e.key === 'ArrowLeft') goTo(settings.idx - 1);
@@ -704,7 +849,7 @@ function addChars(text) {
   if (missing.length) toast(`${missing.join('')} 은(는) 훈·음을 직접 적어 주세요`);
   return chars.length;
 }
-$('#editBtn').onclick = () => { pause(); openEditor(); };
+$('#editBtn').onclick = () => { testGen++; pause(); openEditor(); };
 $('#edSel').onchange = e => { editId = e.target.value; renderEditor(); };
 $('#edNew').onclick = () => { editId = newSet().id; renderEditor(); $('#edName').focus(); $('#edName').select(); };
 $('#edCopy').onclick = () => {
@@ -748,7 +893,7 @@ $('#edUse').onclick = () => {
 $('#edClose').onclick = () => dlg.close();
 dlg.addEventListener('close', () => {
   renderSetSel();
-  if (settings.setId.startsWith('m')) applySet(true);
+  if (settings.setId.startsWith('m')) applySet(true); else if (settings.mode === 'test') startTest();
 });
 
 /* ===================== 시작 ===================== */
