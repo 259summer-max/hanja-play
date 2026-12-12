@@ -46,11 +46,28 @@ button{cursor:pointer;border:0;touch-action:manipulation}
 .brand{font-family:"Jua",sans-serif;font-size:clamp(22px,3.4vw,30px);display:flex;align-items:center;gap:8px}
 .brand .seal{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--coral);color:#fff;font-family:var(--hanja);font-size:26px;box-shadow:0 4px 0 var(--coral-d)}
 .set-pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 320px;justify-content:flex-end}
-select#setSel{
-  flex:1 1 220px;max-width:420px;min-height:50px;padding:0 40px 0 16px;border-radius:16px;border:2px solid var(--line);
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%238C7FA0' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;
-  appearance:none;-webkit-appearance:none;font-size:17px;
-}
+.pick{flex:1 1 260px;max-width:460px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px 0 16px;border-radius:16px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-family:"Jua",sans-serif;font-size:18px;text-align:left}
+.pick b{flex:none;font-weight:normal;font-size:16px;background:var(--sun);border-radius:11px;padding:8px 12px}
+.pk{padding:18px;display:grid;gap:14px}
+.pk-top{display:flex;justify-content:space-between;align-items:center}
+.pk h2{font-family:"Jua",sans-serif;font-weight:normal;margin:0;font-size:23px}
+.pk h4{font-family:"Jua",sans-serif;font-weight:normal;font-size:18px;margin:14px 2px 8px}
+.pk h4:first-child{margin-top:0}
+.pk p{margin:0 2px 12px;color:var(--soft);font-size:15px;line-height:1.6}
+.pk #pkTabs button{font-size:16px;white-space:nowrap;padding:0 2px}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pk-grid.eps{grid-template-columns:repeat(auto-fill,minmax(94px,1fr))}
+.pk-c{background:#fff;border:2px solid var(--line);border-radius:18px;box-shadow:0 3px 0 var(--line);padding:10px 8px;min-height:66px;display:grid;place-items:center;gap:2px;font-family:"Jua",sans-serif;font-size:17px}
+.pk-c small{font-family:"Gowun Dodum",sans-serif;font-size:13px;color:var(--soft)}
+.pk-c .big{font-family:var(--hanja);font-size:38px;line-height:1.15}
+.pk-c.on{border-color:var(--coral);background:#FFF0EA;box-shadow:0 3px 0 var(--coral)}
+.wordbar{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;background:#FFF1C2;border-radius:18px;padding:8px 14px;margin-bottom:10px}
+.wordbar[hidden]{display:none}
+.wordbar .w{font-family:var(--hanja);font-size:28px;line-height:1.2;color:#B9A98C}
+.wordbar .w i{font-style:normal}.wordbar .w i.now{color:var(--coral-d)}
+.wordbar .r{font-family:"Jua",sans-serif;font-size:22px}
+.wordbar .m{font-size:15px;color:#6E6280}
+body.test .wordbar{display:none}
 .btn{
   min-height:50px;padding:0 18px;border-radius:16px;font-family:"Jua",sans-serif;font-size:18px;
   background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 var(--line);transition:transform .08s,box-shadow .08s;
@@ -135,6 +152,12 @@ body.test .info,body.test .stage,body.test #repDots,body.test .transport,body.te
 .glyph{display:block;fill:var(--ink);width:100%;height:100%}
 .t-q .g{width:180px;height:180px}
 .g.txt{display:grid;place-items:center;font-family:var(--hanja);font-size:64px;line-height:1}
+.gs{display:flex;justify-content:center;align-items:center}
+.t-q .gs .g{width:104px;height:104px}.t-q .gs.n4 .g{width:74px;height:74px}
+.t-opts .gs .g{width:66px;height:66px}.t-opts .gs.n3 .g{width:46px;height:46px}.t-opts .gs.n4 .g{width:37px;height:37px}
+.g.blank{display:grid;place-items:center;border:3px dashed var(--coral);border-radius:16px;color:var(--coral-d);font-size:38px;background:#FFF8F4}
+.t-q>div{text-align:center}
+.t-q .mean{margin-top:6px;display:block;font-family:"Gowun Dodum",sans-serif;font-size:17px;color:var(--soft);text-align:center;padding:0 10px 8px}
 .t-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .t-opts button{min-height:76px;border-radius:20px;background:#fff;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);font-family:"Jua",sans-serif;font-size:clamp(21px,5.6vw,28px);display:grid;place-items:center;padding:8px}
 .t-opts .g{width:88px;height:88px}
@@ -152,18 +175,22 @@ body.test .info,body.test .stage,body.test #repDots,body.test .transport,body.te
 .t-end{text-align:center;padding:16px 4px}
 .t-end .stars{font-size:52px}
 .t-end .big{font-family:"Jua",sans-serif;font-size:32px;color:#C9552F;margin:8px 0}
+.t-end .ready{font-family:"Jua",sans-serif;font-size:21px;background:#DDF6EC;border-radius:16px;padding:12px;margin:14px 0}
 .t-end .phrase{margin:14px 0}
 .t-end .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 
 @media (max-width:600px){
-  select#setSel{flex-basis:100%}
+  .pick{flex-basis:100%;max-width:none}
+  .pk{padding:14px}
+  .pk #pkTabs button{font-size:14px}
   .set-pick .btn{flex:1;padding:0 6px;font-size:16px;min-height:46px;white-space:nowrap}
-  body.test #editBtn,body.test #hardBtn{display:none}
+  body.test #hardBtn{display:none}
   body.test .card{padding:12px}
   .t-top{margin:10px 4px 6px}
   .t-ask{margin:2px 0 6px}
   .t-q{min-height:138px;margin-bottom:10px}
   .t-q .g{width:126px;height:126px}
+  .t-q .gs .g{width:82px;height:82px}
   .t-opts{gap:10px}
   .t-opts button{min-height:68px;padding:4px}
   .t-opts .g{width:68px;height:68px}
@@ -186,6 +213,8 @@ body.test .info,body.test .stage,body.test #repDots,body.test .transport,body.te
 .strip{display:grid;gap:10px;max-height:min(52vh,520px);overflow:auto;padding:2px 4px 4px 2px;overscroll-behavior:contain}
 .phrase{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#FBF4EA;padding:6px;border-radius:18px}
 .phrase.free{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.phrase.words{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.phrase.words .cc{font-size:24px}
 .cbtn{background:#fff;border-radius:14px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;border:2px solid transparent;min-height:70px}
 .cbtn .cc{font-family:var(--hanja);font-size:30px;line-height:1.1}
 .cbtn .ce{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -225,9 +254,8 @@ dialog::backdrop{background:rgba(74,63,92,.35)}
 <header class="top">
   <div class="brand"><span class="seal">字</span>급수 한자 획순 놀이</div>
   <div class="set-pick">
-    <select id="setSel" aria-label="학습 세트 선택"></select>
+    <button class="pick" id="pickBtn" aria-haspopup="dialog"><span id="pickName"></span><b>고르기 ▾</b></button>
     <button class="btn" id="hardBtn" hidden></button>
-    <button class="btn lav" id="editBtn">✏️ 내 세트 만들기</button>
   </div>
 </header>
 
@@ -239,6 +267,7 @@ dialog::backdrop{background:rgba(74,63,92,.35)}
       <button data-mode="test">🎯 퀴즈</button>
     </div>
 
+    <div class="wordbar" id="wordBar" hidden></div>
     <div class="info">
       <div class="hun-eum"><span id="hun">하늘</span><span class="eum" id="eum">천</span><div class="alt" id="alt"></div></div>
       <div class="meta"><div><b id="pos">1 / 20</b></div><div id="sub"></div><div id="wr"></div></div>
@@ -312,9 +341,19 @@ dialog::backdrop{background:rgba(74,63,92,.35)}
 <p class="note">
   키보드: 스페이스 = 재생/멈춤 · ← → = 이전/다음 글자<br>
   배정한자: 한국어문회 8~6급 기준 · 주제 묶음은 외우기 쉽게 따로 나눈 것이에요.<br>
-  만화 화별 한자: <a href="https://namu.wiki/w/마법천자문/한자 목록/애니메이션" target="_blank" rel="noopener" style="color:inherit">나무위키</a> 목록을 정리했어요 (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/kr/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-SA 2.0 KR</a>) · 마법천자문 공식 앱이 아니에요.<br>
+  만화 화별 한자: <a href="https://namu.wiki/w/마법천자문/한자 목록/애니메이션" target="_blank" rel="noopener" style="color:inherit">나무위키</a> 목록을 정리했고, 단어도 나무위키 단어마법 목록에서 골라 뜻풀이를 새로 썼어요 (<a href="https://creativecommons.org/licenses/by-nc-sa/2.0/kr/" target="_blank" rel="noopener" style="color:inherit">CC BY-NC-SA 2.0 KR</a>) · 마법천자문 공식 앱이 아니에요.<br>
   획순 자료: AnimCJK 한국 한자, 일부 어려운 글자는 일본·번체 자료 (LGPL / Arphic Public License) · 재생: HanziWriter (MIT)
 </p>
+
+<dialog id="picker" aria-label="무엇을 공부할까요?">
+  <div class="pk">
+    <div class="pk-top"><h2>무엇을 공부할까요?</h2><button class="btn" id="pkClose" aria-label="닫기">✕</button></div>
+    <div class="seg" id="pkTabs">
+      <button data-v="grade">📚 급수</button><button data-v="anime">📺 만화</button><button data-v="word">🧩 단어</button><button data-v="my">⭐ 내 세트</button>
+    </div>
+    <div id="pkBody"></div>
+  </div>
+</dialog>
 
 <dialog id="editor">
   <div class="ed">
@@ -376,6 +415,16 @@ const ANIME = [[{"c":"天","h":"하늘","e":"천","t":4,"lv":"7급"},{"c":"地",
 ANIME.forEach((items, i) => {
   const r = items.find(x => x.rep);
   SETS.push({ id: `a${i + 1}`, anime: true, name: `${i + 1}화 ${r.c} ${r.h} ${r.e}`, title: `만화 ${i + 1}화`, items, graded: true });
+});
+
+/* 단어 놀이: 8~6급 글자로만 된 단어 (단어는 나무위키 단어마법 목록에서 고르고, 뜻풀이는 새로 썼음) */
+const BASE = {};
+SETS.filter(s => s.id.endsWith('-all')).forEach(s => s.items.forEach(it => BASE[it.c] = it));
+const WORDS = [["우리 생활",[["電話","전화","멀리 있는 사람과 말하는 기계"],["電氣","전기","불을 켜고 기계를 움직이는 힘"],["時計","시계","시간을 알려 주는 물건"],["地圖","지도","땅의 모양을 작게 그린 그림"],["入口","입구","들어가는 곳"],["出口","출구","나가는 곳"],["工事","공사","건물이나 길을 짓거나 고치는 일"],["公主","공주","임금님의 딸"],["生命","생명","살아 있게 하는 힘"],["空間","공간","비어 있는 자리"]]],["빛과 자연",[["光線","광선","빛의 줄기"],["發光","발광","빛을 냄"],["光明","광명","밝고 환한 빛"],["光速","광속","빛이 나아가는 빠르기"],["空中","공중","하늘과 땅 사이의 빈 곳"],["淸風","청풍","맑고 시원한 바람"],["溫度","온도","따뜻하고 차가운 정도"],["開花","개화","꽃이 핌"],["消火","소화","불을 끔"],["白夜","백야","밤에도 어두워지지 않는 것"]]],["힘과 움직임",[["全力","전력","가지고 있는 모든 힘"],["氣合","기합","힘을 모으려고 지르는 소리"],["出動","출동","일을 하러 나섬"],["作動","작동","기계가 움직임"],["合體","합체","여럿이 합쳐 하나가 됨"],["分身","분신","한 몸에서 갈라져 나온 또 다른 몸"],["成長","성장","자라서 점점 커짐"],["特急","특급","아주 빠른 것"],["集中","집중","한 가지에 마음을 모음"],["開始","개시","일을 시작함"]]],["소식과 함께",[["通話","통화","전화로 이야기를 주고받음"],["通信","통신","소식이나 정보를 주고받음"],["通路","통로","지나다니는 길"],["公開","공개","여러 사람에게 보여 줌"],["開放","개방","문을 활짝 열어 둠"],["共有","공유","함께 나누어 가짐"],["全部","전부","하나도 빠짐없이 모두"],["自由","자유","내 마음대로 할 수 있는 것"],["區別","구별","서로 다른 것을 나눔"],["出現","출현","나타남"]]],["조금 더 어려워요",[["感電","감전","몸에 전기가 통해 깜짝 놀라거나 다침"],["放電","방전","전기가 빠져나가 다 떨어짐"],["發火","발화","불이 나기 시작함"],["失神","실신","정신을 잃고 쓰러짐"],["交感","교감","서로 마음이 통함"],["高音","고음","높은 소리"],["特大","특대","아주 큰 것"],["發動","발동","움직이거나 일어나기 시작함"],["發現","발현","속에 있던 것이 겉으로 나타남"],["形便","형편","일이 되어 가는 모습이나 살림살이"]]],["긴 단어",[["萬國旗","만국기","여러 나라의 국기"],["太陽光","태양광","해에서 나오는 빛"],["上下左右","상하좌우","위와 아래, 왼쪽과 오른쪽"],["前後左右","전후좌우","앞과 뒤, 왼쪽과 오른쪽"],["一心同體","일심동체","한마음 한 몸처럼 뭉침"],["全心全力","전심전력","온 마음과 온 힘을 다함"],["電光石火","전광석화","번갯불처럼 아주 빠름"]]]];
+WORDS.forEach(([name, list], i) => {
+  const words = list.map(([c, e, h]) => ({ c, e, h, word: true }));
+  const items = words.flatMap((w, wi) => (w.cs = [...w.c].map((c, k) => ({ ...BASE[c], w, wi, k }))));
+  SETS.push({ id: `w${i + 1}`, words, name: `단어 ${i + 1}. ${name}`, title: `단어 ${i + 1} · ${name}`, items, graded: true });
 });
 
 const SPEEDS = {
@@ -472,7 +521,9 @@ function updateInfo() {
   const it = cur(); if (!it) return;
   $('#hun').textContent = it.h || '?';
   $('#eum').textContent = it.e || '?';
-  $('#pos').textContent = `${settings.idx + 1} / ${state.items.length}`;
+  $('#pos').textContent = it.w ? `${it.wi + 1} / ${state.words.length}번째 단어` : `${settings.idx + 1} / ${state.items.length}`;
+  $('#wordBar').hidden = !it.w;
+  if (it.w) $('#wordBar').innerHTML = `<span class="w">${[...it.w.c].map((c, k) => `<i class="${k === it.k ? 'now' : ''}">${c}</i>`).join('')}</span><span class="r">${it.w.e}</span><span class="m">${esc(it.w.h)}</span>`;
   const parts = [];
   if (state.strokes) parts.push(`총 ${state.strokes}획`);
   if (it.t && state.strokes && it.t !== state.strokes) parts.push(`자전에서는 ${it.t}획`);
@@ -481,7 +532,7 @@ function updateInfo() {
   $('#wr').textContent = !it.lv ? '' : WRITE_FROM[it.lv] ? `읽기 ${it.lv} · 쓰기 ${WRITE_FROM[it.lv]}부터` : `🔥 어려운 글자 · ${it.lv}`;
   $('#alt').textContent = [it.show && `만화에서는: ${it.show}`, it.alt && `다른 훈음: ${it.alt.join(', ')}`].filter(Boolean).join(' · ');
   document.querySelectorAll('.cbtn.on').forEach(b => b.classList.remove('on'));
-  const b = document.querySelector(`.cbtn[data-i="${settings.idx}"]`);
+  const b = document.querySelector(`.cbtn[data-i="${settings.idx - (it.k || 0)}"]`);
   if (b) { b.classList.add('on'); const st = $('#strip'), d = b.getBoundingClientRect(), r = st.getBoundingClientRect(); if (d.top < r.top) st.scrollTop -= r.top - d.top + 6; else if (d.bottom > r.bottom) st.scrollTop += d.bottom - r.bottom + 6; }
   renderDots();
 }
@@ -496,29 +547,35 @@ function renderDots(animating) {
 function showBadge(t) { const b = $('#badge'); b.textContent = t; b.classList.add('show'); }
 function hideBadge() { $('#badge').classList.remove('show'); }
 
+const kind = id => /^a\d/.test(id) ? 'anime' : /^w\d/.test(id) ? 'word' : /^g\d/.test(id) ? 'grade' : 'my';
 function renderSetSel() {
-  let h = '';
-  GRADES.forEach(g => {
-    h += `<optgroup label="${g.lv}">` + SETS.filter(s => s.lv === g.lv).map(s => `<option value="${s.id}">${s.name}</option>`).join('') + '</optgroup>';
-  });
-  h += '<optgroup label="📺 만화로 배우기 (마법천자문 1기)">' + SETS.filter(s => s.anime).map(s => `<option value="${s.id}">${s.name}</option>`).join('') + '</optgroup>';
-  if (mySets.length) {
-    h += '<optgroup label="⭐ 내 세트">';
-    mySets.forEach(s => h += `<option value="${s.id}">${esc(s.name || '이름 없는 세트')} (${s.items.filter(x => x.c).length}자)</option>`);
-    h += '</optgroup>';
-  }
-  $('#setSel').innerHTML = h;
-  $('#setSel').value = settings.setId;
+  const set = getSet(settings.setId), r = set.anime && set.items.find(x => x.rep);
+  $('#pickName').textContent = { anime: '📺 ', word: '🧩 ', grade: '📚 ', my: '⭐ ' }[kind(set.id)] + (r ? `${set.title} · ${r.c} ${r.h} ${r.e}` : set.graded ? set.title : set.name || '이름 없는 세트');
   const a = SETS.find(s => s.anime && s.id === settings.setId), n = a ? a.items.filter(x => x.hard && !x.rep).length : 0;
   $('#hardBtn').hidden = !n;
   $('#hardBtn').textContent = settings.hard ? `🔥 어려운 ${n}자 빼기` : `🔥 어려운 ${n}자 더하기`;
 }
+function renderPicker(tab) {
+  document.querySelectorAll('#pkTabs button').forEach(b => b.classList.toggle('on', b.dataset.v === tab));
+  const card = (id, html) => `<button class="pk-c${id === settings.setId ? ' on' : ''}" data-id="${id}">${html}</button>`;
+  const grid = (cards, cls = '') => `<div class="pk-grid ${cls}">${cards.join('')}</div>`;
+  let h = '';
+  if (tab === 'grade') GRADES.forEach(g => h += `<h4>${g.lv}</h4>` + grid(SETS.filter(s => s.lv === g.lv).map(s => card(s.id, `${esc(s.title.replace(g.lv, '').replace(/^ · /, '').trim())}<small>${s.items.length}자</small>`))));
+  else if (tab === 'anime') h = '<p>만화를 보기 전에 그 화에 나오는 한자를 먼저 공부해요.<br>마법천자문 1기 · 11화부터는 아직 준비 중이에요.</p>' + grid(SETS.filter(s => s.anime).map(s => {
+    const r = s.items.find(x => x.rep); return card(s.id, `${s.id.slice(1)}화<span class="big">${r.c}</span><small>${r.h} ${r.e}</small>`);
+  }), 'eps');
+  else if (tab === 'word') h = '<p>한자를 합치면 단어가 돼요. 8~6급 글자로만 된 단어예요.</p>' + grid(SETS.filter(s => s.words).map(s => card(s.id, `${esc(s.name.replace('단어 ', ''))}<small>${s.words.slice(0, 2).map(w => w.e).join(', ')} … ${s.words.length}개</small>`)));
+  else h = (mySets.length ? grid(mySets.map(s => card(s.id, `${esc(s.name || '이름 없는 세트')}<small>${s.items.filter(x => x.c).length}자</small>`))) : '<div class="empty">아직 만든 세트가 없어요.</div>') + '<p></p><button class="btn lav" id="editBtn">✏️ 내 세트 만들기·고치기</button>';
+  $('#pkBody').innerHTML = h;
+  if (tab === 'my') $('#editBtn').onclick = () => { $('#picker').close(); testGen++; openEditor(); };
+}
 function renderStrip() {
   const set = getSet(settings.setId);
   $('#setTitle').textContent = set.graded ? set.title : (set.name || '내 세트');
-  const btn = (it, i) => `<button class="cbtn${it.hard ? ' hard' : ''}" data-i="${i}"><span class="cc">${esc(it.c)}</span><span class="ce">${esc(it.h)} ${esc(it.e)}</span></button>`;
-  let h = '';
-  h = `<div class="phrase free">${state.items.map(btn).join('')}</div>`;
+  const btn = (it, i) => `<button class="cbtn${it.hard ? ' hard' : ''}" data-i="${i}"><span class="cc">${esc(it.c)}</span><span class="ce">${esc(he(it))}</span></button>`;
+  const h = set.words
+    ? `<div class="phrase free words">${set.words.map(w => btn(w, state.items.indexOf(w.cs[0]))).join('')}</div>`
+    : `<div class="phrase free">${state.items.map(btn).join('')}</div>`;
   $('#strip').innerHTML = h;
 }
 function renderControls() {
@@ -531,7 +588,12 @@ function renderControls() {
   document.body.classList.toggle('quiz', settings.mode === 'quiz');
   document.body.classList.toggle('test', settings.mode === 'test');
   document.querySelectorAll('#testSeg button').forEach(b => b.classList.toggle('on', b.dataset.v === settings.testType));
-  updatePlayBtn();
+  updatePlayBtn(); renderSegNames();
+}
+function renderSegNames() {
+  const w = !!state.words;
+  $('#testSeg [data-v=read]').textContent = w ? '빈칸 채우기' : '뜻·소리';
+  $('#testSeg [data-v=find]').textContent = w ? '단어 찾기' : '한자 찾기';
 }
 function updatePlayBtn() {
   const b = $('#playBtn');
@@ -563,7 +625,9 @@ function speak(text) {
     setTimeout(() => speechSynthesis.speak(u), 60);
   });
 }
-const say = it => speak(`${it.h || ''} ${it.e || ''}`);
+const say = it => speak(it.word ? it.e : `${it.h || ''} ${it.e || ''}`);
+const sayWord = w => speak(`${w.e}. ${w.h}`);
+const lastOfWord = it => it.w && it.k === it.w.cs.length - 1;
 
 /* ===================== 화면 꺼짐 방지 ===================== */
 let wakeLock = null;
@@ -596,6 +660,7 @@ async function runLoop(my) {
   }
   hideBadge();
   await say(it); if (my !== token) return;
+  if (lastOfWord(it)) { await sleep(300); if (my !== token) return; await sayWord(it.w); if (my !== token) return; }
   await sleep(800); if (my !== token) return;
   goTo(settings.idx + 1);
 }
@@ -648,7 +713,8 @@ const PRAISE = [
 ];
 function celebrate(mistakes) {
   const p = mistakes === 0 ? PRAISE[0] : mistakes <= 3 ? PRAISE[1] : PRAISE[2];
-  const msg = p.msg[Math.floor(Math.random() * p.msg.length)];
+  const it = cur(), whole = lastOfWord(it);
+  const msg = whole ? `${it.w.c} ${it.w.e} 완성!` : p.msg[Math.floor(Math.random() * p.msg.length)];
   $('#cStars').textContent = p.stars; $('#cMsg').textContent = msg;
   const c = $('#celebrate'); c.classList.add('show');
   c.querySelectorAll('.spark').forEach(x => x.remove());
@@ -661,7 +727,7 @@ function celebrate(mistakes) {
     c.appendChild(s);
   }
   hideBadge();
-  speak(msg);
+  if (whole) sayWord(it.w); else speak(msg);
 }
 function hintAnimate() {
   if (state.failed || !state.writer) return;
@@ -676,8 +742,8 @@ function hintAnimate() {
 const TEST_MAX = 10;
 let testGen = 0, test = null;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const he = it => `${it.h} ${it.e}`;
-const glyph = c => STROKES[nfc(c)]
+const he = it => it.word ? it.e : `${it.h} ${it.e}`;
+const glyph = c => c.length > 1 ? `<span class="gs n${c.length}">${[...c].map(x => x === '□' ? '<span class="g blank">?</span>' : glyph(x)).join('')}</span>` : STROKES[nfc(c)]
   ? `<span class="g"><svg class="glyph" viewBox="0 0 1024 1024" role="img" aria-label="${esc(c)}"><g transform="translate(0,900) scale(1,-1)">${STROKES[nfc(c)].strokes.map(d => `<path d="${d}"/>`).join('')}</g></svg></span>`
   : `<span class="g txt">${esc(c)}</span>`;
 // 보기: 같은 묶음 → 같은 급수 → 전체 순서로 고르고, 답이 둘이 될 수 있는 글자는 뺀다
@@ -692,12 +758,26 @@ function testOptions(it) {
   }
   return shuffle(out);
 }
+// 단어 문제: find = 소리·뜻 보고 단어 고르기, read = 빈칸에 들어갈 글자 고르기
+function wordQuestion(q) {
+  const w = q.it;
+  if (q.type === 'find') {
+    const all = SETS.filter(s => s.words).flatMap(s => s.words), same = a => a.filter(x => x.c.length === w.c.length);
+    const opts = [w];
+    for (const pool of [same(state.words), same(all), all]) for (const x of shuffle(pool)) if (opts.length < 4 && !opts.includes(x)) opts.push(x);
+    return { ask: '이 단어의 한자는?', body: `<div>${w.e}<span class="mean">${esc(w.h)}</span></div>`, opts: shuffle(opts), right: w, show: o => glyph(o.c), talk: true };
+  }
+  q.k ??= Math.floor(Math.random() * w.cs.length);
+  const right = w.cs[q.k], opts = [right];
+  for (const x of [...shuffle(state.items), ...shuffle(Object.values(BASE))]) if (opts.length < 4 && !w.c.includes(x.c) && !opts.some(o => o.c === x.c)) opts.push(x);
+  return { ask: '빈칸에 들어갈 한자는?', body: `<div>${glyph([...w.c].map((c, i) => i === q.k ? '□' : c).join(''))}<span class="mean"><b>${w.e}</b> · ${esc(w.h)}</span></div>`, opts: shuffle(opts), right, show: o => glyph(o.c), talk: true };
+}
 function startTest(only) {
   testGen++;
   const seen = new Set();
-  const src = (only || state.items).filter(x => x.h && x.e && !seen.has(x.c) && seen.add(x.c));
+  const src = (only || state.words || state.items).filter(x => x.h && x.e && !seen.has(x.c) && seen.add(x.c));
   if (!src.length) { test = null; $('#testBody').innerHTML = '<div class="empty">훈과 음이 적힌 글자가 있어야 퀴즈를 할 수 있어요.</div>'; return; }
-  const items = shuffle(src).slice(0, TEST_MAX);
+  const items = shuffle(src).slice(0, kind(settings.setId) === 'anime' ? src.length : TEST_MAX);   // 만화는 그 화의 글자를 모두 낸다
   const queue = items.map((it, i) => ({ it, type: settings.testType === 'mix' ? (i % 2 ? 'find' : 'read') : settings.testType }));
   test = { queue: settings.testType === 'mix' ? shuffle(queue) : queue, total: items.length, done: 0, wrong: [] };
   askTest();
@@ -705,19 +785,22 @@ function startTest(only) {
 function askTest() {
   const gen = ++testGen, q = test.queue[0];
   if (!q) return endTest();
-  const opts = testOptions(q.it), read = q.type === 'read';
+  const read = q.type === 'read';
+  const { ask, body, opts, right, show, talk } = q.it.word ? wordQuestion(q) : {
+    ask: read ? '이 한자의 뜻과 소리는?' : '이 뜻과 소리의 한자는?', body: read ? glyph(q.it.c) : esc(he(q.it)),
+    opts: testOptions(q.it), right: q.it, show: o => read ? esc(he(o)) : glyph(o.c), talk: !read };
   $('#testBody').innerHTML = `
     <div class="t-top"><div class="t-bar"><i style="width:${test.done / test.total * 100}%"></i></div><b>${test.done} / ${test.total}</b></div>
-    <div class="t-ask">${q.again ? '다시 한 번! ' : ''}${read ? '이 한자의 뜻과 소리는?' : '이 뜻과 소리의 한자는?'}</div>
-    <div class="t-q">${read ? glyph(q.it.c) : esc(he(q.it))}</div>
-    <div class="t-opts">${opts.map((o, i) => `<button data-i="${i}">${read ? esc(he(o)) : glyph(o.c)}</button>`).join('')}</div>
+    <div class="t-ask">${q.again ? '다시 한 번! ' : ''}${ask}</div>
+    <div class="t-q">${body}</div>
+    <div class="t-opts">${opts.map((o, i) => `<button data-i="${i}">${show(o)}</button>`).join('')}</div>
     <div class="t-msg" aria-live="polite"></div>`;
-  if (!read) say(q.it);
+  if (talk) say(q.it);
   const btns = [...document.querySelectorAll('.t-opts button')];
   btns.forEach((b, i) => b.onclick = () => {
     if (gen !== testGen) return;
-    const ok = opts[i] === q.it;
-    btns.forEach((x, k) => { x.disabled = true; x.classList.add(opts[k] === q.it ? 'right' : k === i ? 'wrong' : 'dim'); });
+    const ok = opts[i] === right;
+    btns.forEach((x, k) => { x.disabled = true; x.classList.add(opts[k] === right ? 'right' : k === i ? 'wrong' : 'dim'); });
     const msg = document.querySelector('.t-msg');
     const next = () => { if (gen === testGen) askTest(); };
     if (ok) {
@@ -728,7 +811,7 @@ function askTest() {
     } else {
       if (!test.wrong.includes(q.it)) test.wrong.push(q.it);
       test.queue[0] = { ...q, again: true };   // 세 번 쓴 뒤 같은 문제로
-      msg.innerHTML = `<span>정답은 ‘${esc(he(q.it))}’</span><button class="btn coral">✍️ 세 번 쓰기</button>`;
+      msg.innerHTML = `<span>정답은 ‘${q.it.word ? `${q.it.c} ${q.it.e}` : esc(he(q.it))}’</span><button class="btn coral">✍️ 세 번 쓰기</button>`;
       msg.querySelector('button').onclick = () => { if (gen === testGen) writeThree(q.it); };
       msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       say(q.it);
@@ -738,7 +821,8 @@ function askTest() {
 const WRITE_TIMES = 3;
 function writeThree(it) {
   const gen = ++testGen;
-  let n = 0;
+  const chars = it.word ? it.cs : [it];
+  let n = 0, k = 0;
   $('#testBody').innerHTML = `
     <div class="t-ask"><b class="w-name">${esc(he(it))}</b> 획순대로 세 번 써 보세요</div>
     <div class="w-box"><svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0V100M0 50H100" stroke="#F4C9B6" stroke-width=".6" stroke-dasharray="2.2 2"/></svg><div class="w-pad"></div></div>
@@ -749,9 +833,9 @@ function writeThree(it) {
   const back = () => { if (gen === testGen) askTest(); };
   const round = () => {
     if (gen !== testGen) return;
-    dots(); msg.textContent = `${n + 1}번째 쓰기`;
+    dots(); msg.textContent = `${n + 1}번째 쓰기` + (it.word ? ` · ${he(chars[k])}` : '');
     const pad = document.querySelector('.w-pad'); pad.innerHTML = '';
-    const w = HanziWriter.create(pad, it.c, {
+    const w = HanziWriter.create(pad, chars[k].c, {
       width: size, height: size, padding: Math.round(size * 0.08), showCharacter: false, showOutline: true,
       strokeColor: '#4A3F5C', outlineColor: '#E7DCCD', drawingColor: '#5B8DEF', highlightColor: '#FFB25B',
       drawingWidth: Math.max(14, Math.round(size / 26)), leniency: 1.3, showHintAfterMisses: 2,
@@ -766,7 +850,8 @@ function writeThree(it) {
       onMistake: () => { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); },
       onComplete: () => {
         if (gen !== testGen) return;
-        n++; dots();
+        if (++k < chars.length) { Promise.all([say(chars[k - 1]), sleep(500)]).then(round); return; }
+        k = 0; n++; dots();
         const last = n === WRITE_TIMES;
         msg.textContent = last ? '👏 잘 썼어요! 다시 문제를 풀어요' : '좋아요! 한 번 더';
         Promise.all([say(it), sleep(last ? 1300 : 900)]).then(last ? back : round);
@@ -780,14 +865,16 @@ function endTest() {
   const { total, wrong } = test, good = total - wrong.length;
   const p = !wrong.length ? PRAISE[0] : good / total >= 0.7 ? PRAISE[1] : PRAISE[2];
   const msg = !wrong.length ? '다 맞았어요!' : p === PRAISE[1] ? '참 잘했어요!' : '끝까지 해냈어요!';
+  const unit = state.words ? '개' : '글자', ep = kind(settings.setId) === 'anime' && settings.setId.slice(1);
   $('#testBody').innerHTML = `<div class="t-end"><div class="stars">${p.stars}</div><div class="big">${msg}</div>
-    <div>${total}글자 중 <b>${good}글자</b>를 한 번에 맞혔어요</div>
-    ${wrong.length ? `<p>더 익힐 글자예요. 누르면 획순을 볼 수 있어요.</p><div class="phrase free">${wrong.map((it, i) => `<button class="cbtn" data-w="${i}"><span class="cc">${esc(it.c)}</span><span class="ce">${esc(he(it))}</span></button>`).join('')}</div>` : ''}
-    <div class="bar">${wrong.length ? '<button class="btn mint" id="tWrong">틀린 글자만 다시</button>' : ''}<button class="btn coral" id="tAgain">🔄 새로 풀기</button></div></div>`;
+    <div>${total}${unit} 중 <b>${good}${unit}</b>를 한 번에 맞혔어요</div>
+    ${ep ? `<p class="ready">${wrong.length ? `틀린 글자만 다시 풀면 준비 끝!` : `📺 준비 끝! 이제 ${ep}화를 보러 가요`}</p>` : ''}
+    ${wrong.length ? `<p>더 익힐 ${state.words ? '단어' : '글자'}예요. 누르면 획순을 볼 수 있어요.</p><div class="phrase free${state.words ? ' words' : ''}">${wrong.map((it, i) => `<button class="cbtn" data-w="${i}"><span class="cc">${esc(it.c)}</span><span class="ce">${esc(he(it))}</span></button>`).join('')}</div>` : ''}
+    <div class="bar">${wrong.length ? '<button class="btn mint" id="tWrong">틀린 것만 다시</button>' : ''}<button class="btn coral" id="tAgain">🔄 새로 풀기</button></div></div>`;
   $('#tAgain').onclick = () => startTest();
   if (wrong.length) $('#tWrong').onclick = () => startTest(wrong);
   $('#testBody').querySelectorAll('[data-w]').forEach(b => b.onclick = () => {
-    const i = state.items.findIndex(x => x.c === wrong[+b.dataset.w].c);
+    const w = wrong[+b.dataset.w], i = w.word ? state.items.indexOf(w.cs[0]) : state.items.findIndex(x => x.c === w.c);
     setMode('watch'); if (i >= 0) goTo(i);
   });
   speak(msg);
@@ -815,11 +902,11 @@ function applySet(keepIdx) {
     settings.setId = 'g0-0'; settings.idx = 0; set = getSet('g0-0');
   }
   pause();
-  state.items = set.items;
+  state.items = set.items; state.words = set.words || null;
   if (!keepIdx) settings.idx = 0;
   settings.idx = Math.min(settings.idx, state.items.length - 1);
   state.rep = 0; saveSettings();
-  renderSetSel(); renderStrip(); buildWriter(); updateInfo();
+  renderSetSel(); renderSegNames(); renderStrip(); buildWriter(); updateInfo();
   if (settings.mode === 'quiz') startQuiz(); else if (settings.mode === 'test') startTest();
 }
 
@@ -855,7 +942,14 @@ $('#muteBtn').onclick = () => {
   else if (settings.mode === 'test') speak('소리가 켜졌어요'); else say(cur());
 };
 $('#strip').onclick = e => { const b = e.target.closest('.cbtn'); if (b) goTo(+b.dataset.i); };
-$('#setSel').onchange = e => { settings.setId = e.target.value; applySet(false); };
+$('#pickBtn').onclick = () => { pause(); renderPicker(kind(settings.setId)); $('#picker').showModal(); };
+$('#pkTabs').onclick = e => { const b = e.target.closest('button'); if (b) renderPicker(b.dataset.v); };
+$('#pkClose').onclick = () => $('#picker').close();
+$('#picker').onclick = e => {
+  if (e.target.id === 'picker') return $('#picker').close();   // 바깥을 누르면 닫기
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  settings.setId = b.dataset.id; $('#picker').close(); applySet(false);
+};
 $('#hardBtn').onclick = () => {
   const c = cur().c;
   settings.hard = !settings.hard;
@@ -863,7 +957,7 @@ $('#hardBtn').onclick = () => {
   applySet(true);
 };
 document.addEventListener('keydown', e => {
-  if ($('#editor').open || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if ($('#editor').open || $('#picker').open || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if (settings.mode === 'test') {
     const b = /^[1-4]$/.test(e.key) && document.querySelectorAll('.t-opts button')[e.key - 1];
     if (b) b.click();
@@ -919,12 +1013,11 @@ function addChars(text) {
   if (missing.length) toast(`${missing.join('')} 은(는) 훈·음을 직접 적어 주세요`);
   return chars.length;
 }
-$('#editBtn').onclick = () => { testGen++; pause(); openEditor(); };
 $('#edSel').onchange = e => { editId = e.target.value; renderEditor(); };
 $('#edNew').onclick = () => { editId = newSet().id; renderEditor(); $('#edName').focus(); $('#edName').select(); };
 $('#edCopy').onclick = () => {
   const cs = getSet(settings.setId);
-  editId = newSet(`${cs.graded ? cs.title : cs.name} (복사)`, cs.items.map(x => ({ c: x.c, h: x.h, e: x.e }))).id;
+  editId = newSet(`${cs.graded ? cs.title : cs.name} (복사)`, cs.items.filter((x, i, a) => a.findIndex(y => y.c === x.c) === i).map(x => ({ c: x.c, h: x.h, e: x.e }))).id;
   renderEditor(); toast('지금 세트를 복사했어요. 마음대로 고쳐 보세요!');
 };
 $('#edName').oninput = e => { const s = editSet(); if (!s) return; s.name = e.target.value; saveMy(); const o = $('#edSel').selectedOptions[0]; if (o) o.textContent = s.name || '이름 없는 세트'; };
