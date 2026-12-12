@@ -125,7 +125,7 @@ body.quiz .watch-only{display:none}
 /* 퀴즈 */
 #test{display:none}
 body.test #test{display:block}
-body.test .info,body.test .stage,body.test .rep-dots,body.test .transport,body.test .study-only{display:none}
+body.test .info,body.test .stage,body.test #repDots,body.test .transport,body.test .study-only{display:none}
 .t-top{display:flex;align-items:center;gap:12px;margin:14px 4px}
 .t-bar{flex:1;height:14px;border-radius:99px;background:#F1E4D3;overflow:hidden}
 .t-bar i{display:block;height:100%;background:var(--mint-d);border-radius:99px;transition:width .3s}
@@ -142,6 +142,12 @@ body.test .info,body.test .stage,body.test .rep-dots,body.test .transport,body.t
 .t-opts button:disabled{cursor:default;color:var(--ink)}
 .t-opts button.dim{opacity:.4}
 .t-msg{min-height:54px;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;font-family:"Jua",sans-serif;font-size:21px;text-align:center}
+.w-name{font-family:"Jua",sans-serif;font-weight:normal;font-size:26px;color:var(--ink);background:var(--sun);border-radius:12px;padding:0 10px;margin-right:4px}
+.w-box{position:relative;width:min(100%,400px);aspect-ratio:1/1;margin:12px auto 0;background:#fff;border-radius:24px;box-shadow:inset 0 0 0 3px #F6D9CB}
+.w-box .grid,.w-pad{position:absolute;inset:0;width:100%;height:100%}
+.w-box .grid{pointer-events:none}
+.w-pad{touch-action:none}
+.w-box.shake{animation:shake .45s}
 .t-end{text-align:center;padding:16px 4px}
 .t-end .stars{font-size:52px}
 .t-end .big{font-family:"Jua",sans-serif;font-size:32px;color:#C9552F;margin:8px 0}
@@ -694,23 +700,63 @@ function askTest() {
     if (gen !== testGen) return;
     const ok = opts[i] === q.it;
     btns.forEach((x, k) => { x.disabled = true; x.classList.add(opts[k] === q.it ? 'right' : k === i ? 'wrong' : 'dim'); });
-    test.queue.shift();
     const msg = document.querySelector('.t-msg');
     const next = () => { if (gen === testGen) askTest(); };
     if (ok) {
-      test.done++;
+      test.queue.shift(); test.done++;
       document.querySelector('.t-bar i').style.width = test.done / test.total * 100 + '%';
       msg.textContent = '⭕ 맞았어요!';
       Promise.all([say(q.it), sleep(1100)]).then(next);
     } else {
       if (!test.wrong.includes(q.it)) test.wrong.push(q.it);
-      test.queue.splice(Math.min(2, test.queue.length), 0, { ...q, again: true });   // 두 문제 뒤에 다시
-      msg.innerHTML = `<span>정답은 ‘${esc(he(q.it))}’</span><button class="btn coral">다음 ▶</button>`;
-      msg.querySelector('button').onclick = next;
+      test.queue[0] = { ...q, again: true };   // 세 번 쓴 뒤 같은 문제로
+      msg.innerHTML = `<span>정답은 ‘${esc(he(q.it))}’</span><button class="btn coral">✍️ 세 번 쓰기</button>`;
+      msg.querySelector('button').onclick = () => { if (gen === testGen) writeThree(q.it); };
       msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       say(q.it);
     }
   });
+}
+const WRITE_TIMES = 3;
+function writeThree(it) {
+  const gen = ++testGen;
+  let n = 0;
+  $('#testBody').innerHTML = `
+    <div class="t-ask"><b class="w-name">${esc(he(it))}</b> 획순대로 세 번 써 보세요</div>
+    <div class="w-box"><svg class="grid" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0V100M0 50H100" stroke="#F4C9B6" stroke-width=".6" stroke-dasharray="2.2 2"/></svg><div class="w-pad"></div></div>
+    <div class="rep-dots w-dots"></div><div class="t-msg" aria-live="polite"></div>`;
+  const box = document.querySelector('.w-box'), msg = document.querySelector('#testBody .t-msg');
+  const size = box.clientWidth;
+  const dots = () => document.querySelector('.w-dots').innerHTML = Array.from({ length: WRITE_TIMES }, (_, i) => `<span class="${i < n ? 'done' : i === n ? 'now' : ''}"></span>`).join('');
+  const back = () => { if (gen === testGen) askTest(); };
+  const round = () => {
+    if (gen !== testGen) return;
+    dots(); msg.textContent = `${n + 1}번째 쓰기`;
+    const pad = document.querySelector('.w-pad'); pad.innerHTML = '';
+    const w = HanziWriter.create(pad, it.c, {
+      width: size, height: size, padding: Math.round(size * 0.08), showCharacter: false, showOutline: true,
+      strokeColor: '#4A3F5C', outlineColor: '#E7DCCD', drawingColor: '#5B8DEF', highlightColor: '#FFB25B',
+      drawingWidth: Math.max(14, Math.round(size / 26)), leniency: 1.3, showHintAfterMisses: 2,
+      charDataLoader: (ch, ok, err) => loadChar(ch).then(d => ok(d.data)).catch(err),
+      onLoadCharDataError: () => {   // 획순 자료가 없는 글자는 쓰기를 건너뛴다
+        if (gen !== testGen) return;
+        msg.innerHTML = '<span>획순 자료를 불러오지 못했어요</span><button class="btn coral">문제로 ▶</button>';
+        msg.querySelector('button').onclick = back;
+      },
+    });
+    w.quiz({
+      onMistake: () => { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); },
+      onComplete: () => {
+        if (gen !== testGen) return;
+        n++; dots();
+        const last = n === WRITE_TIMES;
+        msg.textContent = last ? '👏 잘 썼어요! 다시 문제를 풀어요' : '좋아요! 한 번 더';
+        Promise.all([say(it), sleep(last ? 1300 : 900)]).then(last ? back : round);
+      },
+    });
+  };
+  round();
+  box.scrollIntoView({ block: 'nearest' });
 }
 function endTest() {
   const { total, wrong } = test, good = total - wrong.length;
